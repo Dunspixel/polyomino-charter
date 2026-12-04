@@ -1,0 +1,104 @@
+{
+	"show_centre": true,
+	"show_basic": true,
+	"state_dependent": true,
+	"colour_bg": "AE96E4",
+	"colour_frame": "000000",
+	"colour_text": "000000",
+	"colour_field": "FFFFFF",
+	"colour_block": "FF0000",
+	"colour_ghost": "800000",
+	"colour_centre": "000000",
+	"bounds_90": [-3, 3, -2, 2],
+	"states":
+	[
+		{
+			"label": "0",
+			"blocks":
+			[
+				[-2, 0],
+				[-1, 0],
+				[0, 0],
+				[1, 0]
+			],
+			"rotate_cw":
+			[
+				[0, 0],
+				[-1, 0],
+				[1, 0]
+			],
+			"rotate_ccw":
+			[
+				[0, 0],
+				[-1, 0],
+				[1, 0]
+			]
+		},
+		{
+			"label": "R",
+			"blocks":
+			[
+				[0, -1],
+				[0, 0],
+				[0, 1],
+				[0, 2]
+			],
+			"rotate_cw":
+			[
+				[0, 0],
+				[-1, 0],
+				[1, 0]
+			],
+			"rotate_ccw":
+			[
+				[0, 0],
+				[-1, 0],
+				[1, 0]
+			]
+		},
+		{
+			"label": "2",
+			"blocks":
+			[
+				[-1, 0],
+				[0, 0],
+				[1, 0],
+				[2, 0]
+			],
+			"rotate_cw":
+			[
+				[0, 0],
+				[-1, 0],
+				[1, 0]
+			],
+			"rotate_ccw":
+			[
+				[0, 0],
+				[-1, 0],
+				[1, 0]
+			]
+		},
+		{
+			"label": "L",
+			"blocks":
+			[
+				[0, -2],
+				[0, -1],
+				[0, 0],
+				[0, 1]
+			],
+			"rotate_cw":
+			[
+				[0, 0],
+				[-1, 0],
+				[1, 0]
+			],
+			"rotate_ccw":
+			[
+				[0, 0],
+				[-1, 0],
+				[1, 0]
+			]
+		}
+	]
+}

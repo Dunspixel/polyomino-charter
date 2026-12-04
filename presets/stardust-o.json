@@ -1,0 +1,38 @@
+{
+	"show_centre": false,
+	"show_basic": false,
+	"state_dependent": false,
+	"colour_bg": "AE96E4",
+	"colour_frame": "000000",
+	"colour_text": "000000",
+	"colour_field": "FFFFFF",
+	"colour_block": "FFE000",
+	"colour_ghost": "807000",
+	"bounds_90": [-2, 3, -2, 3],
+	"states":
+	[
+		{
+			"blocks":
+			[
+				[0, 0],
+				[1, 0],
+				[0, 1],
+				[1, 1]
+			],
+			"rotate_cw":
+			[
+				[1, 0],
+				[1, -1],
+				[1, -2],
+				[2, -1]
+			],
+			"rotate_ccw":
+			[
+				[-1, 0],
+				[-1, -1],
+				[-1, -2],
+				[-2, -1]
+			]
+		}
+	]
+}

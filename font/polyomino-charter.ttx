@@ -1,0 +1,1607 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+	Since I prefer typing numbers over drawing lines, I decided to *write* the
+	font for my charts instead of using a font editor.
+
+	I originally tried to write a BDF, which is also included in this directory,
+	simply because they're the easiest font format to write in a text editor
+	(that I could find). However, SDL doesn't support BDF fonts, implementing
+	a variable-width bitmap font with an image looks painful, and the automated
+	vectorisation tools I could find weren't playing nice. Because of this, I
+	had to vectorise the font myself.
+
+	I couldn't find any information on how to make a TTF from scratch, manually.
+	The closest thing I could find was the following:
+	- Use FontForge to generate a minimal TTF
+	- Use TTX to generate this XML file
+	- Debloat the tables as much as I can without breaking TTX
+	- Fill in the <glyf> table manually (pixel fonts are just rectangles)
+	- Add a basic <kern> table
+	- Rebuild the TTF with TTX
+
+	It seems like an unnecessarily complicated process, but it was fun once I
+	figured out how to actually do it.
+
+	The font is intended specifically for use with my chart generator, rather
+	than as a general-purpose font. I have removed everything that isn't
+	necessary to build the TTF.
+
+	There's a lot of stuff in here that feels redundant. I kind of wish TTX
+	would infer defaults instead of requiring things that it's going to
+	recalculate anyway, or that according to the TrueType specification must
+	always be a specific value.
+
+	It's worth noting that this isn't exactly a TTF in XML format, even if the
+	XML does correspond (mostly) to the TrueType specification. If you were
+	looking for a TTF that you can just manipulate directly via XML...I'm sorry.
+	I was looking for that too, and couldn't find it.
+-->
+
+<ttFont>
+	<head>
+		<tableVersion value="1.0" />
+		<fontRevision value="1.0" />
+		<checkSumAdjustment value="0x00000000" />
+		<magicNumber value="0x5F0F3CF5" />
+		<flags value="0000000000001011" />
+		<!-- I set this to 500 to make the co-ordinates map nicely to a -->
+		<!-- 5x5 grid. It's usually a power of two, but this still works. -->
+		<unitsPerEm value="500" />
+		<created value="Sat Aug 8 11:00:00 2026" />
+		<modified value="Sun Oct 4 19:53:00 2026" />
+		<xMin value="0" />
+		<yMin value="0" />
+		<xMax value="500" />
+		<yMax value="500" />
+		<macStyle value="0000000000000000" />
+		<lowestRecPPEM value="5" />
+		<fontDirectionHint value="2" />
+		<glyphDataFormat value="0" />
+	</head>
+
+	<name>
+		<namerecord nameID="0" platformID="0" platEncID="4" langID="0">
+			© 2026 Dunspixel
+		</namerecord>
+
+		<!-- Font Family -->
+		<namerecord nameID="1" platformID="0" platEncID="4" langID="0">
+			polyomino-charter
+		</namerecord>
+
+		<!-- Font Name -->
+		<namerecord nameID="4" platformID="0" platEncID="4" langID="0">
+			polyomino-charter
+		</namerecord>
+	</name>
+
+	<hhea>
+		<tableVersion value="0x00010000" />
+		<ascent value="500" />
+		<descent value="0" />
+		<lineGap value="100" />
+		<advanceWidthMax value="500" />
+		<minLeftSideBearing value="0" />
+		<minRightSideBearing value="0" />
+		<xMaxExtent value="500" />
+		<caretSlopeRise value="1" />
+		<caretSlopeRun value="0" />
+		<caretOffset value="0" />
+		<reserved0 value="0" />
+		<reserved1 value="0" />
+		<reserved2 value="0" />
+		<reserved3 value="0" />
+		<metricDataFormat value="0" />
+		<numberOfHMetrics value="4" />
+	</hhea>
+
+	<maxp>
+		<tableVersion value="0x10000" />
+		<numGlyphs value="38" />
+		<maxZones value="2" />
+		<maxTwilightPoints value="0" />
+		<maxStorage value="0" />
+		<maxFunctionDefs value="0" />
+		<maxInstructionDefs value="0" />
+		<maxStackElements value="0" />
+		<maxSizeOfInstructions value="0" />
+	</maxp>
+
+	<!-- TTX calculates this automatically, but still requires it -->
+	<loca />
+
+	<!-- This isn't in the TrueType spec. I don't know why TTX needs it. -->
+	<GlyphOrder>
+		<!-- If .notdef is missing, it will be assumed to be the first -->
+		<!-- character (SPACE in this case). -->
+		<!-- It must be declared explicitly to prevent this. -->
+		<GlyphID name=".notdef" />
+		<GlyphID name="SPACE" />
+		<GlyphID name="0" />
+		<GlyphID name="1" />
+		<GlyphID name="2" />
+		<GlyphID name="3" />
+		<GlyphID name="4" />
+		<GlyphID name="5" />
+		<GlyphID name="6" />
+		<GlyphID name="7" />
+		<GlyphID name="8" />
+		<GlyphID name="9" />
+		<GlyphID name="A" />
+		<GlyphID name="B" />
+		<GlyphID name="C" />
+		<GlyphID name="D" />
+		<GlyphID name="E" />
+		<GlyphID name="F" />
+		<GlyphID name="G" />
+		<GlyphID name="H" />
+		<GlyphID name="I" />
+		<GlyphID name="J" />
+		<GlyphID name="K" />
+		<GlyphID name="L" />
+		<GlyphID name="M" />
+		<GlyphID name="N" />
+		<GlyphID name="O" />
+		<GlyphID name="P" />
+		<GlyphID name="Q" />
+		<GlyphID name="R" />
+		<GlyphID name="S" />
+		<GlyphID name="T" />
+		<GlyphID name="U" />
+		<GlyphID name="V" />
+		<GlyphID name="W" />
+		<GlyphID name="X" />
+		<GlyphID name="Y" />
+		<GlyphID name="Z" />
+	</GlyphOrder>
+
+	<hmtx>
+		<mtx name=".notdef" width="0" lsb="0" />
+		<mtx name="SPACE" width="100" lsb="0" />
+		<mtx name="0" width="500" lsb="0" />
+		<mtx name="1" width="500" lsb="0" />
+		<mtx name="2" width="500" lsb="0" />
+		<mtx name="3" width="500" lsb="0" />
+		<mtx name="4" width="500" lsb="0" />
+		<mtx name="5" width="500" lsb="0" />
+		<mtx name="6" width="500" lsb="0" />
+		<mtx name="7" width="500" lsb="0" />
+		<mtx name="8" width="500" lsb="0" />
+		<mtx name="9" width="500" lsb="0" />
+		<mtx name="A" width="500" lsb="0" />
+		<mtx name="B" width="500" lsb="0" />
+		<mtx name="C" width="500" lsb="0" />
+		<mtx name="D" width="500" lsb="0" />
+		<mtx name="E" width="500" lsb="0" />
+		<mtx name="F" width="500" lsb="0" />
+		<mtx name="G" width="500" lsb="0" />
+		<mtx name="H" width="500" lsb="0" />
+		<mtx name="I" width="100" lsb="0" />
+		<mtx name="J" width="500" lsb="0" />
+		<mtx name="K" width="500" lsb="0" />
+		<mtx name="L" width="500" lsb="0" />
+		<mtx name="M" width="500" lsb="0" />
+		<mtx name="N" width="500" lsb="0" />
+		<mtx name="O" width="500" lsb="0" />
+		<mtx name="P" width="500" lsb="0" />
+		<mtx name="Q" width="500" lsb="0" />
+		<mtx name="R" width="500" lsb="0" />
+		<mtx name="S" width="500" lsb="0" />
+		<mtx name="T" width="500" lsb="0" />
+		<mtx name="U" width="500" lsb="0" />
+		<mtx name="V" width="500" lsb="0" />
+		<mtx name="W" width="500" lsb="0" />
+		<mtx name="X" width="500" lsb="0" />
+		<mtx name="Y" width="500" lsb="0" />
+		<mtx name="Z" width="500" lsb="0" />
+	</hmtx>
+
+	<cmap>
+		<tableVersion version="0" />
+
+		<cmap_format_4 platformID="0" platEncID="4" language="0">
+			<map code="0x20" name="SPACE" />
+			<map code="0x30" name="0" />
+			<map code="0x31" name="1" />
+			<map code="0x32" name="2" />
+			<map code="0x33" name="3" />
+			<map code="0x34" name="4" />
+			<map code="0x35" name="5" />
+			<map code="0x36" name="6" />
+			<map code="0x37" name="7" />
+			<map code="0x38" name="8" />
+			<map code="0x39" name="9" />
+			<map code="0x41" name="A" />
+			<map code="0x42" name="B" />
+			<map code="0x43" name="C" />
+			<map code="0x44" name="D" />
+			<map code="0x45" name="E" />
+			<map code="0x46" name="F" />
+			<map code="0x47" name="G" />
+			<map code="0x48" name="H" />
+			<map code="0x49" name="I" />
+			<map code="0x4a" name="J" />
+			<map code="0x4b" name="K" />
+			<map code="0x4c" name="L" />
+			<map code="0x4d" name="M" />
+			<map code="0x4e" name="N" />
+			<map code="0x4f" name="O" />
+			<map code="0x50" name="P" />
+			<map code="0x51" name="Q" />
+			<map code="0x52" name="R" />
+			<map code="0x53" name="S" />
+			<map code="0x54" name="T" />
+			<map code="0x55" name="U" />
+			<map code="0x56" name="V" />
+			<map code="0x57" name="W" />
+			<map code="0x58" name="X" />
+			<map code="0x59" name="Y" />
+			<map code="0x5a" name="Z" />
+		</cmap_format_4>
+	</cmap>
+
+	<glyf>
+		<TTGlyph name=".notdef" />
+
+		<TTGlyph name="SPACE" />
+
+		<TTGlyph name="0">
+			<contour>
+				<pt x="100" y="0" on="1" />
+				<pt x="400" y="0" on="1" />
+				<pt x="400" y="100" on="1" />
+				<pt x="100" y="100" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="100" on="1" />
+				<pt x="100" y="100" on="1" />
+				<pt x="100" y="400" on="1" />
+				<pt x="0" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="100" on="1" />
+				<pt x="500" y="100" on="1" />
+				<pt x="500" y="400" on="1" />
+				<pt x="400" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="500" on="1" />
+				<pt x="400" y="500" on="1" />
+				<pt x="400" y="400" on="1" />
+				<pt x="100" y="400" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="1">
+			<contour>
+				<pt x="0" y="0" on="1" />
+				<pt x="500" y="0" on="1" />
+				<pt x="500" y="100" on="1" />
+				<pt x="0" y="100" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="200" y="100" on="1" />
+				<pt x="300" y="100" on="1" />
+				<pt x="300" y="500" on="1" />
+				<pt x="200" y="500" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="300" on="1" />
+				<pt x="200" y="300" on="1" />
+				<pt x="200" y="400" on="1" />
+				<pt x="0" y="400" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="2">
+			<contour>
+				<pt x="0" y="0" on="1" />
+				<pt x="500" y="0" on="1" />
+				<pt x="500" y="100" on="1" />
+				<pt x="0" y="100" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="100" on="1" />
+				<pt x="100" y="100" on="1" />
+				<pt x="100" y="200" on="1" />
+				<pt x="0" y="200" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="200" on="1" />
+				<pt x="400" y="200" on="1" />
+				<pt x="400" y="300" on="1" />
+				<pt x="100" y="300" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="300" on="1" />
+				<pt x="500" y="300" on="1" />
+				<pt x="500" y="400" on="1" />
+				<pt x="400" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="400" on="1" />
+				<pt x="400" y="400" on="1" />
+				<pt x="400" y="500" on="1" />
+				<pt x="0" y="500" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="3">
+			<contour>
+				<pt x="0" y="0" on="1" />
+				<pt x="400" y="0" on="1" />
+				<pt x="400" y="100" on="1" />
+				<pt x="0" y="100" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="100" on="1" />
+				<pt x="500" y="100" on="1" />
+				<pt x="500" y="200" on="1" />
+				<pt x="400" y="200" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="200" on="1" />
+				<pt x="400" y="200" on="1" />
+				<pt x="400" y="300" on="1" />
+				<pt x="100" y="300" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="300" on="1" />
+				<pt x="500" y="300" on="1" />
+				<pt x="500" y="400" on="1" />
+				<pt x="400" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="400" on="1" />
+				<pt x="400" y="400" on="1" />
+				<pt x="400" y="500" on="1" />
+				<pt x="0" y="500" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="4">
+			<contour>
+				<pt x="0" y="200" on="1" />
+				<pt x="100" y="200" on="1" />
+				<pt x="100" y="500" on="1" />
+				<pt x="0" y="500" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="100" on="1" />
+				<pt x="400" y="100" on="1" />
+				<pt x="400" y="200" on="1" />
+				<pt x="100" y="200" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="0" on="1" />
+				<pt x="500" y="0" on="1" />
+				<pt x="500" y="500" on="1" />
+				<pt x="400" y="500" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="5">
+			<contour>
+				<pt x="0" y="0" on="1" />
+				<pt x="400" y="0" on="1" />
+				<pt x="400" y="100" on="1" />
+				<pt x="0" y="100" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="100" on="1" />
+				<pt x="500" y="100" on="1" />
+				<pt x="500" y="200" on="1" />
+				<pt x="400" y="200" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="200" on="1" />
+				<pt x="400" y="200" on="1" />
+				<pt x="400" y="300" on="1" />
+				<pt x="100" y="300" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="200" on="1" />
+				<pt x="100" y="200" on="1" />
+				<pt x="100" y="400" on="1" />
+				<pt x="0" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="400" on="1" />
+				<pt x="500" y="400" on="1" />
+				<pt x="500" y="500" on="1" />
+				<pt x="0" y="500" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="6">
+			<contour>
+				<pt x="100" y="0" on="1" />
+				<pt x="400" y="0" on="1" />
+				<pt x="400" y="100" on="1" />
+				<pt x="100" y="100" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="100" on="1" />
+				<pt x="500" y="100" on="1" />
+				<pt x="500" y="200" on="1" />
+				<pt x="400" y="200" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="200" on="1" />
+				<pt x="400" y="200" on="1" />
+				<pt x="400" y="300" on="1" />
+				<pt x="100" y="300" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="100" on="1" />
+				<pt x="100" y="100" on="1" />
+				<pt x="100" y="400" on="1" />
+				<pt x="0" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="400" on="1" />
+				<pt x="500" y="400" on="1" />
+				<pt x="500" y="500" on="1" />
+				<pt x="100" y="500" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="7">
+			<contour>
+				<pt x="200" y="0" on="1" />
+				<pt x="300" y="0" on="1" />
+				<pt x="300" y="200" on="1" />
+				<pt x="200" y="200" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="300" y="200" on="1" />
+				<pt x="400" y="200" on="1" />
+				<pt x="400" y="300" on="1" />
+				<pt x="300" y="300" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="300" on="1" />
+				<pt x="500" y="300" on="1" />
+				<pt x="500" y="400" on="1" />
+				<pt x="400" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="400" on="1" />
+				<pt x="500" y="400" on="1" />
+				<pt x="500" y="500" on="1" />
+				<pt x="0" y="500" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="8">
+			<contour>
+				<pt x="100" y="0" on="1" />
+				<pt x="400" y="0" on="1" />
+				<pt x="400" y="100" on="1" />
+				<pt x="100" y="100" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="100" on="1" />
+				<pt x="100" y="100" on="1" />
+				<pt x="100" y="200" on="1" />
+				<pt x="0" y="200" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="100" on="1" />
+				<pt x="500" y="100" on="1" />
+				<pt x="500" y="200" on="1" />
+				<pt x="400" y="200" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="200" on="1" />
+				<pt x="400" y="200" on="1" />
+				<pt x="400" y="300" on="1" />
+				<pt x="100" y="300" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="300" on="1" />
+				<pt x="100" y="300" on="1" />
+				<pt x="100" y="400" on="1" />
+				<pt x="0" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="300" on="1" />
+				<pt x="500" y="300" on="1" />
+				<pt x="500" y="400" on="1" />
+				<pt x="400" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="400" on="1" />
+				<pt x="400" y="400" on="1" />
+				<pt x="400" y="500" on="1" />
+				<pt x="100" y="500" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="9">
+			<contour>
+				<pt x="0" y="0" on="1" />
+				<pt x="400" y="0" on="1" />
+				<pt x="400" y="100" on="1" />
+				<pt x="0" y="100" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="100" on="1" />
+				<pt x="500" y="100" on="1" />
+				<pt x="500" y="400" on="1" />
+				<pt x="400" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="200" on="1" />
+				<pt x="400" y="200" on="1" />
+				<pt x="400" y="300" on="1" />
+				<pt x="100" y="300" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="300" on="1" />
+				<pt x="100" y="300" on="1" />
+				<pt x="100" y="400" on="1" />
+				<pt x="0" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="400" on="1" />
+				<pt x="400" y="400" on="1" />
+				<pt x="400" y="500" on="1" />
+				<pt x="100" y="500" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="A">
+			<contour>
+				<pt x="100" y="100" on="1" />
+				<pt x="400" y="100" on="1" />
+				<pt x="400" y="200" on="1" />
+				<pt x="100" y="200" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="0" on="1" />
+				<pt x="100" y="0" on="1" />
+				<pt x="100" y="400" on="1" />
+				<pt x="0" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="0" on="1" />
+				<pt x="500" y="0" on="1" />
+				<pt x="500" y="400" on="1" />
+				<pt x="400" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="400" on="1" />
+				<pt x="400" y="400" on="1" />
+				<pt x="400" y="500" on="1" />
+				<pt x="100" y="500" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="B">
+			<contour>
+				<pt x="0" y="0" on="1" />
+				<pt x="400" y="0" on="1" />
+				<pt x="400" y="100" on="1" />
+				<pt x="0" y="100" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="100" on="1" />
+				<pt x="100" y="100" on="1" />
+				<pt x="100" y="400" on="1" />
+				<pt x="0" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="100" on="1" />
+				<pt x="500" y="100" on="1" />
+				<pt x="500" y="200" on="1" />
+				<pt x="400" y="200" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="200" on="1" />
+				<pt x="400" y="200" on="1" />
+				<pt x="400" y="300" on="1" />
+				<pt x="100" y="300" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="300" on="1" />
+				<pt x="500" y="300" on="1" />
+				<pt x="500" y="400" on="1" />
+				<pt x="400" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="400" on="1" />
+				<pt x="400" y="400" on="1" />
+				<pt x="400" y="500" on="1" />
+				<pt x="0" y="500" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="C">
+			<contour>
+				<pt x="100" y="0" on="1" />
+				<pt x="500" y="0" on="1" />
+				<pt x="500" y="100" on="1" />
+				<pt x="100" y="100" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="100" on="1" />
+				<pt x="100" y="100" on="1" />
+				<pt x="100" y="400" on="1" />
+				<pt x="0" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="500" on="1" />
+				<pt x="500" y="500" on="1" />
+				<pt x="500" y="400" on="1" />
+				<pt x="100" y="400" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="D">
+			<contour>
+				<pt x="0" y="0" on="1" />
+				<pt x="400" y="0" on="1" />
+				<pt x="400" y="100" on="1" />
+				<pt x="0" y="100" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="100" on="1" />
+				<pt x="100" y="100" on="1" />
+				<pt x="100" y="400" on="1" />
+				<pt x="0" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="100" on="1" />
+				<pt x="500" y="100" on="1" />
+				<pt x="500" y="400" on="1" />
+				<pt x="400" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="500" on="1" />
+				<pt x="400" y="500" on="1" />
+				<pt x="400" y="400" on="1" />
+				<pt x="0" y="400" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="E">
+			<contour>
+				<pt x="0" y="0" on="1" />
+				<pt x="500" y="0" on="1" />
+				<pt x="500" y="100" on="1" />
+				<pt x="0" y="100" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="100" on="1" />
+				<pt x="100" y="100" on="1" />
+				<pt x="100" y="400" on="1" />
+				<pt x="0" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="200" on="1" />
+				<pt x="400" y="200" on="1" />
+				<pt x="400" y="300" on="1" />
+				<pt x="100" y="300" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="400" on="1" />
+				<pt x="500" y="400" on="1" />
+				<pt x="500" y="500" on="1" />
+				<pt x="0" y="500" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="F">
+			<contour>
+				<pt x="0" y="0" on="1" />
+				<pt x="100" y="0" on="1" />
+				<pt x="100" y="400" on="1" />
+				<pt x="0" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="200" on="1" />
+				<pt x="400" y="200" on="1" />
+				<pt x="400" y="300" on="1" />
+				<pt x="100" y="300" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="400" on="1" />
+				<pt x="500" y="400" on="1" />
+				<pt x="500" y="500" on="1" />
+				<pt x="0" y="500" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="G">
+			<contour>
+				<pt x="100" y="0" on="1" />
+				<pt x="500" y="0" on="1" />
+				<pt x="500" y="100" on="1" />
+				<pt x="100" y="100" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="100" on="1" />
+				<pt x="100" y="100" on="1" />
+				<pt x="100" y="400" on="1" />
+				<pt x="0" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="100" on="1" />
+				<pt x="500" y="100" on="1" />
+				<pt x="500" y="300" on="1" />
+				<pt x="400" y="300" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="300" y="200" on="1" />
+				<pt x="400" y="200" on="1" />
+				<pt x="400" y="300" on="1" />
+				<pt x="300" y="300" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="500" on="1" />
+				<pt x="500" y="500" on="1" />
+				<pt x="500" y="400" on="1" />
+				<pt x="100" y="400" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="H">
+			<contour>
+				<pt x="0" y="0" on="1" />
+				<pt x="100" y="0" on="1" />
+				<pt x="100" y="500" on="1" />
+				<pt x="0" y="500" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="0" on="1" />
+				<pt x="500" y="0" on="1" />
+				<pt x="500" y="500" on="1" />
+				<pt x="400" y="500" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="200" on="1" />
+				<pt x="400" y="200" on="1" />
+				<pt x="400" y="300" on="1" />
+				<pt x="100" y="300" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="I">
+			<contour>
+				<pt x="0" y="0" on="1" />
+				<pt x="100" y="0" on="1" />
+				<pt x="100" y="500" on="1" />
+				<pt x="0" y="500" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="J">
+			<contour>
+				<pt x="0" y="0" on="1" />
+				<pt x="400" y="0" on="1" />
+				<pt x="400" y="100" on="1" />
+				<pt x="0" y="100" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="100" on="1" />
+				<pt x="500" y="100" on="1" />
+				<pt x="500" y="500" on="1" />
+				<pt x="400" y="500" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="K">
+			<contour>
+				<pt x="0" y="0" on="1" />
+				<pt x="100" y="0" on="1" />
+				<pt x="100" y="500" on="1" />
+				<pt x="0" y="500" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="0" on="1" />
+				<pt x="500" y="0" on="1" />
+				<pt x="500" y="100" on="1" />
+				<pt x="400" y="100" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="300" y="100" on="1" />
+				<pt x="400" y="100" on="1" />
+				<pt x="400" y="200" on="1" />
+				<pt x="300" y="200" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="200" on="1" />
+				<pt x="300" y="200" on="1" />
+				<pt x="300" y="300" on="1" />
+				<pt x="100" y="300" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="300" y="300" on="1" />
+				<pt x="400" y="300" on="1" />
+				<pt x="400" y="400" on="1" />
+				<pt x="300" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="400" on="1" />
+				<pt x="500" y="400" on="1" />
+				<pt x="500" y="500" on="1" />
+				<pt x="400" y="500" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="L">
+			<contour>
+				<pt x="0" y="0" on="1" />
+				<pt x="500" y="0" on="1" />
+				<pt x="500" y="100" on="1" />
+				<pt x="0" y="100" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="100" on="1" />
+				<pt x="100" y="100" on="1" />
+				<pt x="100" y="500" on="1" />
+				<pt x="0" y="500" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="M">
+			<contour>
+				<pt x="0" y="0" on="1" />
+				<pt x="100" y="0" on="1" />
+				<pt x="100" y="500" on="1" />
+				<pt x="0" y="500" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="0" on="1" />
+				<pt x="500" y="0" on="1" />
+				<pt x="500" y="500" on="1" />
+				<pt x="400" y="500" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="200" y="200" on="1" />
+				<pt x="300" y="200" on="1" />
+				<pt x="300" y="300" on="1" />
+				<pt x="200" y="300" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="300" on="1" />
+				<pt x="200" y="300" on="1" />
+				<pt x="200" y="400" on="1" />
+				<pt x="100" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="300" y="300" on="1" />
+				<pt x="400" y="300" on="1" />
+				<pt x="400" y="400" on="1" />
+				<pt x="300" y="400" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="N">
+			<contour>
+				<pt x="0" y="0" on="1" />
+				<pt x="100" y="0" on="1" />
+				<pt x="100" y="500" on="1" />
+				<pt x="0" y="500" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="0" on="1" />
+				<pt x="500" y="0" on="1" />
+				<pt x="500" y="500" on="1" />
+				<pt x="400" y="500" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="300" y="100" on="1" />
+				<pt x="400" y="100" on="1" />
+				<pt x="400" y="200" on="1" />
+				<pt x="300" y="200" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="200" y="200" on="1" />
+				<pt x="300" y="200" on="1" />
+				<pt x="300" y="300" on="1" />
+				<pt x="200" y="300" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="300" on="1" />
+				<pt x="200" y="300" on="1" />
+				<pt x="200" y="400" on="1" />
+				<pt x="100" y="400" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="O">
+			<contour>
+				<pt x="100" y="0" on="1" />
+				<pt x="400" y="0" on="1" />
+				<pt x="400" y="100" on="1" />
+				<pt x="100" y="100" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="100" on="1" />
+				<pt x="100" y="100" on="1" />
+				<pt x="100" y="400" on="1" />
+				<pt x="0" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="100" on="1" />
+				<pt x="500" y="100" on="1" />
+				<pt x="500" y="400" on="1" />
+				<pt x="400" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="500" on="1" />
+				<pt x="400" y="500" on="1" />
+				<pt x="400" y="400" on="1" />
+				<pt x="100" y="400" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="P">
+			<contour>
+				<pt x="100" y="100" on="1" />
+				<pt x="400" y="100" on="1" />
+				<pt x="400" y="200" on="1" />
+				<pt x="100" y="200" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="0" on="1" />
+				<pt x="100" y="0" on="1" />
+				<pt x="100" y="400" on="1" />
+				<pt x="0" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="200" on="1" />
+				<pt x="500" y="200" on="1" />
+				<pt x="500" y="400" on="1" />
+				<pt x="400" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="400" on="1" />
+				<pt x="400" y="400" on="1" />
+				<pt x="400" y="500" on="1" />
+				<pt x="0" y="500" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="Q">
+			<contour>
+				<pt x="100" y="0" on="1" />
+				<pt x="500" y="0" on="1" />
+				<pt x="500" y="100" on="1" />
+				<pt x="100" y="100" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="300" y="100" on="1" />
+				<pt x="400" y="100" on="1" />
+				<pt x="400" y="200" on="1" />
+				<pt x="300" y="200" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="100" on="1" />
+				<pt x="100" y="100" on="1" />
+				<pt x="100" y="400" on="1" />
+				<pt x="0" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="100" on="1" />
+				<pt x="500" y="100" on="1" />
+				<pt x="500" y="400" on="1" />
+				<pt x="400" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="500" on="1" />
+				<pt x="400" y="500" on="1" />
+				<pt x="400" y="400" on="1" />
+				<pt x="100" y="400" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="R">
+			<contour>
+				<pt x="100" y="100" on="1" />
+				<pt x="400" y="100" on="1" />
+				<pt x="400" y="200" on="1" />
+				<pt x="100" y="200" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="0" on="1" />
+				<pt x="500" y="0" on="1" />
+				<pt x="500" y="100" on="1" />
+				<pt x="400" y="100" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="0" on="1" />
+				<pt x="100" y="0" on="1" />
+				<pt x="100" y="400" on="1" />
+				<pt x="0" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="200" on="1" />
+				<pt x="500" y="200" on="1" />
+				<pt x="500" y="400" on="1" />
+				<pt x="400" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="400" on="1" />
+				<pt x="400" y="400" on="1" />
+				<pt x="400" y="500" on="1" />
+				<pt x="0" y="500" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="S">
+			<contour>
+				<pt x="0" y="0" on="1" />
+				<pt x="400" y="0" on="1" />
+				<pt x="400" y="100" on="1" />
+				<pt x="0" y="100" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="100" on="1" />
+				<pt x="500" y="100" on="1" />
+				<pt x="500" y="200" on="1" />
+				<pt x="400" y="200" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="200" on="1" />
+				<pt x="400" y="200" on="1" />
+				<pt x="400" y="300" on="1" />
+				<pt x="100" y="300" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="300" on="1" />
+				<pt x="100" y="300" on="1" />
+				<pt x="100" y="400" on="1" />
+				<pt x="0" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="400" on="1" />
+				<pt x="500" y="400" on="1" />
+				<pt x="500" y="500" on="1" />
+				<pt x="100" y="500" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+
+		<TTGlyph name="T">
+			<contour>
+				<pt x="200" y="0" on="1" />
+				<pt x="300" y="0" on="1" />
+				<pt x="300" y="400" on="1" />
+				<pt x="200" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="400" on="1" />
+				<pt x="500" y="400" on="1" />
+				<pt x="500" y="500" on="1" />
+				<pt x="0" y="500" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="U">
+			<contour>
+				<pt x="100" y="0" on="1" />
+				<pt x="400" y="0" on="1" />
+				<pt x="400" y="100" on="1" />
+				<pt x="100" y="100" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="100" on="1" />
+				<pt x="100" y="100" on="1" />
+				<pt x="100" y="500" on="1" />
+				<pt x="0" y="500" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="100" on="1" />
+				<pt x="500" y="100" on="1" />
+				<pt x="500" y="500" on="1" />
+				<pt x="400" y="500" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="V">
+			<contour>
+				<pt x="200" y="0" on="1" />
+				<pt x="300" y="0" on="1" />
+				<pt x="300" y="100" on="1" />
+				<pt x="200" y="100" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="100" on="1" />
+				<pt x="200" y="100" on="1" />
+				<pt x="200" y="200" on="1" />
+				<pt x="100" y="200" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="300" y="100" on="1" />
+				<pt x="400" y="100" on="1" />
+				<pt x="400" y="200" on="1" />
+				<pt x="300" y="200" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="200" on="1" />
+				<pt x="100" y="200" on="1" />
+				<pt x="100" y="500" on="1" />
+				<pt x="0" y="500" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="200" on="1" />
+				<pt x="500" y="200" on="1" />
+				<pt x="500" y="500" on="1" />
+				<pt x="400" y="500" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="W">
+			<contour>
+				<pt x="100" y="0" on="1" />
+				<pt x="200" y="0" on="1" />
+				<pt x="200" y="200" on="1" />
+				<pt x="100" y="200" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="300" y="0" on="1" />
+				<pt x="400" y="0" on="1" />
+				<pt x="400" y="200" on="1" />
+				<pt x="300" y="200" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="200" y="200" on="1" />
+				<pt x="300" y="200" on="1" />
+				<pt x="300" y="300" on="1" />
+				<pt x="200" y="300" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="200" on="1" />
+				<pt x="100" y="200" on="1" />
+				<pt x="100" y="500" on="1" />
+				<pt x="0" y="500" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="200" on="1" />
+				<pt x="500" y="200" on="1" />
+				<pt x="500" y="500" on="1" />
+				<pt x="400" y="500" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="X">
+			<contour>
+				<pt x="0" y="0" on="1" />
+				<pt x="100" y="0" on="1" />
+				<pt x="100" y="100" on="1" />
+				<pt x="0" y="100" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="0" on="1" />
+				<pt x="500" y="0" on="1" />
+				<pt x="500" y="100" on="1" />
+				<pt x="400" y="100" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="100" on="1" />
+				<pt x="200" y="100" on="1" />
+				<pt x="200" y="200" on="1" />
+				<pt x="100" y="200" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="300" y="100" on="1" />
+				<pt x="400" y="100" on="1" />
+				<pt x="400" y="200" on="1" />
+				<pt x="300" y="200" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="200" y="200" on="1" />
+				<pt x="300" y="200" on="1" />
+				<pt x="300" y="300" on="1" />
+				<pt x="200" y="300" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="300" on="1" />
+				<pt x="200" y="300" on="1" />
+				<pt x="200" y="400" on="1" />
+				<pt x="100" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="300" y="300" on="1" />
+				<pt x="400" y="300" on="1" />
+				<pt x="400" y="400" on="1" />
+				<pt x="300" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="400" on="1" />
+				<pt x="100" y="400" on="1" />
+				<pt x="100" y="500" on="1" />
+				<pt x="0" y="500" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="400" on="1" />
+				<pt x="500" y="400" on="1" />
+				<pt x="500" y="500" on="1" />
+				<pt x="400" y="500" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="Y">
+			<contour>
+				<pt x="200" y="0" on="1" />
+				<pt x="300" y="0" on="1" />
+				<pt x="300" y="200" on="1" />
+				<pt x="200" y="200" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="200" on="1" />
+				<pt x="200" y="200" on="1" />
+				<pt x="200" y="300" on="1" />
+				<pt x="100" y="300" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="300" y="200" on="1" />
+				<pt x="400" y="200" on="1" />
+				<pt x="400" y="300" on="1" />
+				<pt x="300" y="300" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="300" on="1" />
+				<pt x="100" y="300" on="1" />
+				<pt x="100" y="500" on="1" />
+				<pt x="0" y="500" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="400" y="300" on="1" />
+				<pt x="500" y="300" on="1" />
+				<pt x="500" y="500" on="1" />
+				<pt x="400" y="500" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+
+		<TTGlyph name="Z">
+			<contour>
+				<pt x="0" y="0" on="1" />
+				<pt x="500" y="0" on="1" />
+				<pt x="500" y="100" on="1" />
+				<pt x="0" y="100" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="100" y="100" on="1" />
+				<pt x="200" y="100" on="1" />
+				<pt x="200" y="200" on="1" />
+				<pt x="100" y="200" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="200" y="200" on="1" />
+				<pt x="300" y="200" on="1" />
+				<pt x="300" y="300" on="1" />
+				<pt x="200" y="300" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="300" y="300" on="1" />
+				<pt x="400" y="300" on="1" />
+				<pt x="400" y="400" on="1" />
+				<pt x="300" y="400" on="1" />
+			</contour>
+
+			<contour>
+				<pt x="0" y="400" on="1" />
+				<pt x="500" y="400" on="1" />
+				<pt x="500" y="500" on="1" />
+				<pt x="0" y="500" on="1" />
+			</contour>
+
+			<instructions />
+		</TTGlyph>
+	</glyf>
+
+	<!-- This only contains pairs for the headings, for three reasons: -->
+	<!-- 1. State labels can only be a single letter -->
+	<!-- 2. I have no idea how to make everything kern one pixel -->
+	<!-- 3. I am NOT adding a 37x37 kern pair array -->
+	<kern>
+		<version value="0" />
+
+		<kernsubtable coverage="1" format="0">
+			<pair l="SPACE" r="1" v="100" />
+			<pair l="SPACE" r="2" v="100" />
+			<pair l="SPACE" r="3" v="100" />
+			<pair l="SPACE" r="4" v="100" />
+			<pair l="SPACE" r="5" v="100" />
+			<pair l="SPACE" r="6" v="100" />
+			<pair l="SPACE" r="7" v="100" />
+			<pair l="SPACE" r="8" v="100" />
+			<pair l="SPACE" r="9" v="100" />
+			<pair l="SPACE" r="R" v="100" />
+			<pair l="0" r="SPACE" v="100" />
+			<pair l="1" r="0" v="100" />
+			<pair l="1" r="1" v="100" />
+			<pair l="1" r="2" v="100" />
+			<pair l="1" r="3" v="100" />
+			<pair l="1" r="4" v="100" />
+			<pair l="1" r="5" v="100" />
+			<pair l="1" r="6" v="100" />
+			<pair l="1" r="7" v="100" />
+			<pair l="1" r="8" v="100" />
+			<pair l="1" r="9" v="100" />
+			<pair l="2" r="0" v="100" />
+			<pair l="2" r="1" v="100" />
+			<pair l="2" r="2" v="100" />
+			<pair l="2" r="3" v="100" />
+			<pair l="2" r="4" v="100" />
+			<pair l="2" r="5" v="100" />
+			<pair l="2" r="6" v="100" />
+			<pair l="2" r="7" v="100" />
+			<pair l="2" r="8" v="100" />
+			<pair l="2" r="9" v="100" />
+			<pair l="3" r="0" v="100" />
+			<pair l="3" r="1" v="100" />
+			<pair l="3" r="2" v="100" />
+			<pair l="3" r="3" v="100" />
+			<pair l="3" r="4" v="100" />
+			<pair l="3" r="5" v="100" />
+			<pair l="3" r="6" v="100" />
+			<pair l="8" r="0" v="100" />
+			<pair l="A" r="S" v="100" />
+			<pair l="A" r="T" v="100" />
+			<pair l="B" r="A" v="100" />
+			<pair l="C" r="C" v="100" />
+			<pair l="C" r="K" v="100" />
+			<pair l="C" r="W" v="100" />
+			<pair l="I" r="C" v="100" />
+			<pair l="I" r="O" v="100" />
+			<pair l="K" r="SPACE" v="100" />
+			<pair l="K" r="I" v="100" />
+			<pair l="O" r="N" v="100" />
+			<pair l="O" r="T" v="100" />
+			<pair l="R" r="O" v="100" />
+			<pair l="S" r="I" v="100" />
+			<pair l="T" r="A" v="100" />
+			<pair l="T" r="I" v="100" />
+			<pair l="W" r="SPACE" v="100" />
+		</kernsubtable>
+	</kern>
+
+	<!-- :O -->
+	<gasp>
+		<gaspRange rangeMaxPPEM="65535" rangeGaspBehavior="2" />
+	</gasp>
+
+	<OS_2>
+		<version value="4" />
+		<xAvgCharWidth value="500" />
+		<usWeightClass value="500" />
+		<usWidthClass value="5" />
+		<fsType value="00000000 00000000" />
+		<ySubscriptXSize value="0" />
+		<ySubscriptYSize value="0" />
+		<ySubscriptXOffset value="0" />
+		<ySubscriptYOffset value="0" />
+		<ySuperscriptXSize value="0" />
+		<ySuperscriptYSize value="0" />
+		<ySuperscriptXOffset value="0" />
+		<ySuperscriptYOffset value="0" />
+		<yStrikeoutSize value="0" />
+		<yStrikeoutPosition value="0" />
+		<sFamilyClass value="0" />
+		<panose>
+			<bFamilyType value="0" />
+			<bSerifStyle value="0" />
+			<bWeight value="0" />
+			<bProportion value="0" />
+			<bContrast value="0" />
+			<bStrokeVariation value="0" />
+			<bArmStyle value="0" />
+			<bLetterForm value="0" />
+			<bMidline value="0" />
+			<bXHeight value="0" />
+		</panose>
+		<ulUnicodeRange1 value="00000000 00000000 00000000 00000011" />
+		<ulUnicodeRange2 value="00000000 00000000 00000000 00000000" />
+		<ulUnicodeRange3 value="00000000 00000000 00000000 00000000" />
+		<ulUnicodeRange4 value="00000000 00000000 00000000 00000000" />
+		<achVendID value="" />
+		<fsSelection value="00000000 00000000" />
+		<sTypoAscender value="500" />
+		<sTypoDescender value="0" />
+		<sTypoLineGap value="100" />
+		<usWinAscent value="500" />
+		<usWinDescent value="0" />
+		<ulCodePageRange1 value="00000000 00000000 00000000 00000001" />
+		<ulCodePageRange2 value="00000000 00000000 00000000 00000000" />
+		<sxHeight value="0" />
+		<sCapHeight value="0" />
+		<usDefaultChar value="0" />
+		<usBreakChar value="0" />
+		<usMaxContext value="0" />
+	</OS_2>
+</ttFont>

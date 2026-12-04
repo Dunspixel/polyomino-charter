@@ -1,0 +1,56 @@
+{
+	"show_centre": true,
+	"show_basic": true,
+	"state_dependent": true,
+	"extend_extra": 0,
+	"colour_bg": "000000",
+	"colour_frame": "000000",
+	"colour_text": "000000",
+	"colour_field": "000000",
+	"colour_block": "000000",
+	"colour_ghost": "000000",
+	"colour_centre": "000000",
+	"colour_cover": "000000",
+	"colours_extra":
+	[
+		"000000"
+	],
+	"bounds_90": [0, 0, 0, 0],
+	"bounds_180": [0, 0, 0, 0],
+	"states":
+	[
+		{
+			"label": "",
+			"blocks":
+			[
+				[0, 0]
+			],
+			"extras":
+			[
+				[0, 0, 0]
+			],
+			"rotate_cw":
+			[
+				[0, 0]
+			],
+			"rotate_ccw":
+			[
+				[0, 0]
+			],
+			"rotate_180":
+			[
+				[0, 0]
+			],
+			"hide_90": false,
+			"hide_180": false
+		}
+	],
+	"covered":
+	[
+		[0, 0, 0]
+	],
+	"hidden":
+	[
+		[0, 0, 0]
+	]
+}

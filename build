@@ -1,0 +1,7 @@
+#!/bin/bash
+
+gcc src/main.c src/system.c src/chart.c src/helper.c src/font.c \
+	-lc -lm -ljson-c -lSDL3 -lSDL3_image -lSDL3_ttf \
+	-o ./polyomino-charter
+
+exit 0
