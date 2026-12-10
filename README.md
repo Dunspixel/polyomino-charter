@@ -11,6 +11,12 @@ The style of the charts is intended to replicate the charts I made for my guide,
 These charts are heavily inspired by [bocifer's SRS charts](https://imgur.com/a/srs-rotations-bGwLQsi)
 and [Oshisaure's PPT chart](https://imgur.com/YUlBwTq).
 
+Example outputs:
+
+![SRS I-piece](./presets/output/srs-i.png)
+
+![SRS T-piece](./presets/output/srs-t.png)
+
 I had previously been making my charts manually in GIMP, which takes me a very long time (about 2-3 hours per chart).
 Perhaps it only takes me that long because I'm not an artist, but I also just prefer writing code and numbers over drawing.
 Because of this, I wrote this tool to make charts to the same "specifications" (in my mind) I had been using to draw my charts.
@@ -62,7 +68,7 @@ Most of the properties are optional. You technically only need:
 - At least one rotation state, which must include at least one block and one offset list
 - `bounds_90` and/or `bounds_180`, depending on whether you have a relevant offset
 
-The presets/ directory currently includes the following:
+The `presets/` directory currently includes the following:
 
 - All tetrominoes for SRS, with the hilariously ironic exception of O
     - Well unless you count the Stardust chart, which is an extension of SRS used in one specific game
@@ -73,6 +79,7 @@ The presets/ directory currently includes the following:
     - Also yes they are all real rotation systems from real stacker games, you should play them
 - A template containing all possible properties
 - A template containing the absolute minimum required to generate a chart, albeit not a very useful one
+- An `output/` subdirectory containing the generated charts for all presets (except for the templates)
 
 ## Building
 
